@@ -260,7 +260,7 @@ body { font-family: 'Outfit', 'OutfitBF', 'Gilroy', sans-serif; }
 
     /* ---- HERO ---- */
     .header {
-        background: #000 url(../images/bf/hero-bf-mobile.webp) no-repeat center top;
+        background: #000 url(../images/bf/hero-mobile.webp) no-repeat center top;
         background-size: 100% auto;
         min-height: 186.215vw;
         justify-content: space-between;
@@ -810,7 +810,7 @@ body { font-family: 'Outfit', 'OutfitBF', 'Gilroy', sans-serif; }
 }
 @media (min-width: 800px) {
     .header {
-        background: #000 url(../images/bf/hero-bf-desktop.webp) no-repeat center top;
+        background: #000 url(../images/bf/hero-desktop.webp) no-repeat center top;
         background-size: 100% auto;
         min-height: 72.78vw;
         justify-content: flex-start;
@@ -1754,7 +1754,7 @@ body { font-family: 'Outfit', 'OutfitBF', 'Gilroy', sans-serif; }
 
 
     .header {
-        background: #000 url(../images/bf/hero-bf-desktop.webp) no-repeat center top;
+        background: #000 url(../images/bf/hero-desktop.webp) no-repeat center top;
         background-size: 100% auto;
         min-height: 1048.03px;
         justify-content: flex-start;
@@ -2592,4 +2592,38 @@ body { font-family: 'Outfit', 'OutfitBF', 'Gilroy', sans-serif; }
     .contacts__copyright { margin: 0 0 24px; font-size: 14px; line-height: 16.88px; opacity: 1 !important; }
     .contacts__payments { width: 293px; max-width: none; margin: 0; }
 
+}
+
+/* Figma 01.12 (NEW_v2): чекліст справа від фото на мобільному — замість вшитого в BF-фон тексту */
+@media (max-width: 799px) {
+    .header { position: relative; }
+    .header-desc__list {
+        display: flex;
+        position: absolute;
+        z-index: 2;
+        left: 51.87vw;
+        top: 62.15vw;
+        width: 48.13vw;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 2.804vw 0 2.804vw 6.07vw;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.92vw;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.45) 12%, rgba(0, 0, 0, 0.45) 100%);
+        list-style: none;
+    }
+    .header-desc__list-item {
+        display: flex;
+        align-items: center;
+        gap: 2.054vw;
+        margin: 0;
+        font-family: 'Outfit', sans-serif;
+        font-weight: 600;
+        font-size: 3.738vw;
+        line-height: 4.673vw;
+        color: #fff;
+        white-space: nowrap;
+    }
+    .header-desc__list-item img { width: 3.08vw; height: auto; }
 }

@@ -3,24 +3,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!sliderEl) return;
 
-  new Swiper(sliderEl, {
-    loop: true,
-    spaceBetween: 20,
+  // < 800px the layout is fluid (428px artboard): slide 313px + gap 24px
+  const mobileGap = () => Math.round((window.innerWidth * 24) / 428);
 
-    slidesPerView: 1.3, // базове значення (до 440px)
+  const swiper = new Swiper(sliderEl, {
+    loop: true,
+    spaceBetween: mobileGap(),
+
+    slidesPerView: 1.27,
 
     breakpoints: {
-      440: {
-        slidesPerView: 2
-      },
-      600: {
-        slidesPerView: 3
-      },
-      700: {
-        slidesPerView: 4
-      },
+      // desktop (1440 artboard): slides keep their natural width, 27px gap
       800: {
-        slidesPerView: 5 // максимум
+        slidesPerView: "auto",
+        // site is capped at 1440px wide
+        spaceBetween: Math.round((Math.min(window.innerWidth, 1440) * 27) / 1440)
       }
     },
 
@@ -34,5 +31,11 @@ document.addEventListener("DOMContentLoaded", () => {
       prevEl: ".first-slider-prev"
     }
   });
-});
 
+  window.addEventListener("resize", () => {
+    if (window.innerWidth < 800) {
+      swiper.params.spaceBetween = mobileGap();
+      swiper.update();
+    }
+  });
+});
