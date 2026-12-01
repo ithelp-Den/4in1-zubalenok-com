@@ -2627,3 +2627,7 @@ body { font-family: 'Outfit', 'OutfitBF', 'Gilroy', sans-serif; }
     }
     .header-desc__list-item img { width: 3.08vw; height: auto; }
 }
+
+/* Figma 9324:16328: «SAVE 10 times the price» — великими лише SAVE */
+.blue-g-right-title { text-transform: none; }
+.blue-g-right-title .blue-g-up { color: #fff; text-transform: uppercase; }
