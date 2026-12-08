@@ -1,10 +1,10 @@
 {
   "site_id": "01a1a731-7b2b-773d-bc61-5b2342c4a335",
   "domain": "4in1-zubalenok.com",
-  "bundle_version": 7,
+  "bundle_version": 8,
   "pay_version": 1,
   "collect_url": "https://tracking-hub-collect.worker-l.workers.dev",
-  "generated_at": "2026-12-08T08:45:38.715Z",
+  "generated_at": "2026-12-08T16:43:01.582Z",
   "slots": {
     "index.html": {
       "v1": "https://mmoschool.online/shop/item/13106"
