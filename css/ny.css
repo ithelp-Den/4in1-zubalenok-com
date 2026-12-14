@@ -30,6 +30,16 @@
 .ny-deal-snow img { left: -14.71%; top: -201.67%; width: 129.21%; height: 367.51%; opacity: .77; }
 
 .courses-element { position: relative; isolation: isolate; }
+
+/* hero deal card: Figma frame = translucent black plate, light 1.2px border, coloured outer glow */
+.header__bottom > a.bf-deal { background: rgba(0, 0, 0, 0.52); }
+.header__bottom > a.bf-deal::before {
+    background-image: none !important;
+    inset: 0;
+    border-radius: inherit;
+    border: 1.2px solid rgba(205, 238, 232, 0.75);
+}
+.ny-gift__clip { position: absolute; display: block; overflow: hidden; }
 .choise__product .mainTitle, .first-slider .mainTitle, .courses .mainTitle { color: #fff; }
 
 /* gift card (real text instead of the baked image) */
@@ -106,6 +116,24 @@
 @media (max-width: 799px) {
     .header { background-image: url(../images/ny/hero-m.webp); }
     .header-desc__list { display: none; }
+    .header__bottom > a.bf-deal::before {
+        box-shadow:
+            0 4px 9px -1px rgba(30, 225, 45, 0.95),
+            -4px 2px 9px -2px rgba(30, 215, 45, 0.85),
+            4px -2px 9px -2px rgba(70, 215, 225, 0.8),
+            4px 3px 8px -2px rgba(25, 95, 255, 0.75),
+            0 0 2px rgba(190, 240, 235, 0.6);
+    }
+
+    /* why: Figma 9799:4651 — 40/50 title, 180x135 / 180x154 cards, row 2 equal height */
+    .choise__product .mainTitle { font-size: 9.346vw; line-height: 11.682vw; }
+    .choise__product-column { padding-left: 6.542vw; padding-right: 4.673vw; }
+    .choise__product-column-item::before { left: -0.935vw; }
+    .choise__product-column-item { height: 31.542vw; }
+    .choise__product-column-item:nth-child(3), .choise__product-column-item:nth-child(4) { height: 35.981vw !important; }
+    .choise__product-column-item:nth-child(4) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 154' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='g' cx='0' cy='0' r='1' gradientUnits='objectBoundingBox' gradientTransform='matrix(0.5880 0.8850 -0.1320 1.5790 0.3710 0.0540)'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0.15'/%3E%3Cstop offset='0.519' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0.15'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='0.5' y='0.5' width='179' height='153' rx='23.5' fill='none' stroke='url(%23g)'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat border-box, linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)) padding-box, linear-gradient(225.58deg, #000 33.894%, #007bff 125.24%) padding-box !important; }
+    .choise__product-column-item:nth-child(4)::before { top: 9.463vw; }
+    .choise__product-column-item .mainText { line-height: 4.121vw; }
 
     /* why */
     .ny-bg--why {
@@ -133,7 +161,7 @@
     .bf-gift__card { width: 88.785vw; height: 84.579vw; margin: 0; }
     .bf-gift__card .ny-gift__art { left: -0.255vw; top: -2.928vw; width: 89.284vw; height: 87.629vw; }
     .bf-gift__card .ny-gift__art img.ny-gift__bg-m { inset: 0; width: 100%; height: 100%; }
-    .ny-gift__frame-d, .ny-gift__phone-d { display: none !important; }
+    .ny-gift__clip, .ny-gift__phone-d { display: none !important; }
     .ny-gift__shade { left: 0.255vw; top: 16.356vw; width: 81.308vw; height: 32.944vw; filter: blur(11.682vw); }
     .bf-gift__card img.ny-gift__icon { top: 5.607vw; width: 73.832vw; }
     .ny-gift__text { left: 5.607vw; top: 13.428vw; gap: 1.869vw; }
@@ -144,7 +172,7 @@
     /* price strip */
     .ny-price {
         padding-top: 18.114vw;
-        background: #000 url("data:image/svg+xml;utf8,<svg viewBox='0 0 428 182' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect width='100%' height='100%' fill='url(%23g)' opacity='0.97'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(0 14 -21.4 0 108 182)'><stop stop-color='rgba(16,175,80,1)' offset='0'/><stop stop-color='rgba(8,87,40,0.5)' offset='0.5'/><stop stop-color='rgba(0,0,0,0)' offset='1'/></radialGradient></defs></svg>") 0 0 / 100% 100% no-repeat;
+        background: #000 url("data:image/svg+xml;utf8,<svg viewBox='0 0 428 182' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect width='100%' height='100%' fill='url(%23g)' opacity='0.97'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-0.65 9.1 -12.965 -0.92605 144 91.468)'><stop stop-color='rgba(16,175,80,1)' offset='0'/><stop stop-color='rgba(12,131,60,1)' offset='0.25'/><stop stop-color='rgba(8,87,40,1)' offset='0.5'/><stop stop-color='rgba(6,66,30,1)' offset='0.625'/><stop stop-color='rgba(4,44,20,1)' offset='0.75'/><stop stop-color='rgba(2,22,10,1)' offset='0.875'/><stop stop-color='rgba(1,11,5,1)' offset='0.9375'/><stop stop-color='rgba(0,0,0,1)' offset='1'/></radialGradient></defs></svg>") 0 0 / 100% 100% no-repeat;
     }
     .ny-price__grinch { left: 15.421vw; top: -14.252vw; width: 32.71vw; height: 43.925vw; }
 
@@ -177,13 +205,23 @@
     .ny-author__line { width: 37.734vw; }
     .ny-author__d { font-size: 3.505vw; }
 
-    .courses .mainTitle { line-height: 11.449vw; }
-    .choise__product .mainTitle { line-height: 10.981vw; }
-    .choise__product { padding-bottom: 14.252vw !important; }
-    .about-formula-element .mainText { max-width: 60.5vw; }
-    .about-formula-element:nth-of-type(2) .mainText { max-width: 43.925vw; }
+    .courses .mainTitle { line-height: 11.682vw; }
+    /* courses intro: label at +192, first text line at +223, cards at +353 (Figma) */
+    .courses > .mainText { padding-bottom: 7.944vw !important; }
+    .courses { padding-bottom: 11.121vw; }
+    .courses > .mainText > span:first-child { margin-bottom: 1.636vw; }
+    .choise__product { padding-bottom: 13.084vw !important; }
+    .about-formula-element .mainText { max-width: 59.813vw; }
+    .about-formula-element:nth-of-type(2) .mainText { max-width: 42.757vw; }
+    .about-formula-element .ny-card-snow img { left: -4.14%; top: -193.93%; width: 116.24%; height: 349.47%; }
+    .about-formula-element:nth-of-type(2) .ny-card-snow img { left: -8.48%; top: -386.24%; width: 176.96%; height: 532%; }
     .howWillGo .mainTitle { padding-left: 33.879vw; text-align: left; line-height: 10.981vw; }
     .howWillGo .mainTitle br { display: inline; }
+    /* about intro: label at +145, first text line at +175 (Figma) */
+    .about-felm > .mainText { padding-top: 6.075vw !important; }
+    .about-felm > .mainText > span:first-child { line-height: 9.112vw; }
+    /* formula: Figma puts "Minimal time" 5px under card 2 (its frame is 139 tall, the card 158) */
+    .about-formula-bottomText { padding-top: 0 !important; margin-top: -1.986vw !important; padding-bottom: 3.271vw !important; }
     .ny-formula-grinch--1 { left: 63.785vw; top: -7.133vw; width: 24.766vw; height: 44.159vw; border-radius: 5.14vw; }
     .ny-formula-grinch--2 { left: 44.159vw; top: -0.474vw; width: 44.626vw; height: 37.15vw; }
     .ny-formula-grinch--2 img { top: -37.97%; height: 167.79%; }
@@ -200,6 +238,11 @@
     .ny-bg--how .ny-snowdots { left: -111.04%; top: 0.01%; width: 322.26%; height: 100.05%; opacity: .45; }
     .ny-orn { display: none !important; }
     .ny-how-grinch { left: -8.645vw; top: -42.874vw; width: 46.729vw; height: 62.15vw; }
+    /* Figma card text runs 188px wide and slightly under the icons */
+    .howWillGo__content-elements-item .mainText { flex: 0 0 43.925vw; max-width: 43.925vw; margin-right: -2.804vw; position: relative; z-index: 1; }
+    .howWillGo__content-elements-item.itm-1 img { translate: 1.636vw 0; }
+    .howWillGo__content-elements-item.itm-3 img { translate: 1.402vw 0.35vw; }
+    .howWillGo__content-elements-item.itm-4 img { translate: 0 0.35vw; }
     .howWillGo__content-elements-item.itm-1 img { padding: 0 !important; width: 19.86vw !important; height: 15.888vw; margin: 0.818vw -1.168vw !important; }
     .howWillGo__content-elements-item.itm-2 img { padding: 0 !important; width: 27.804vw !important; height: 22.93vw; margin: -2.703vw -5.14vw !important; transform: rotate(-10.13deg); }
     .howWillGo__content-elements-item.itm-3 img { padding: 0 !important; width: 22.056vw !important; height: 20.304vw; margin: -1.39vw -2.266vw !important; }
@@ -222,8 +265,42 @@
     /* full-bleed backgrounds: several blocks are centred at 84.722vw (wrapper clips the overflow) */
     .ny-bg { left: 50%; right: auto; width: 100vw; margin-left: -50vw; }
     .header__bottom > a.bf-deal { zoom: 1.2299; }
+    /* hero, measured against the Figma render: checklist pitch 54, deal card 534x204 with a 32px title
+       and a 430x77 button (values inside the zoomed card are divided by the zoom) */
+    .header-desc__list { padding-top: 2.5vw; row-gap: 1.646vw; }
+    .header__bottom > a.bf-deal { padding-top: 1.819vw; padding-bottom: 2.09vw; }
+    .header__bottom > a.bf-deal .bf-deal__title { font-size: 1.807vw; line-height: 2.278vw; }
+    .header__bottom > a.bf-deal .bf-deal__btn { width: 24.278vw; height: 4.348vw; padding-right: 0.963vw; }
+    .header__bottom > .bf-trusted { zoom: 1.15; width: 32.246vw; margin-top: 0.393vw; }
+    .blueBlock-desc .blueBlock-text { font-weight: 700; color: #fff; }
     .about .mainTitle, .howWillGo .mainTitle { color: #fff; }
     .howWillGo .mainTitle { text-align: center; }
+    .header__bottom > a.bf-deal::before {
+        box-shadow:
+            -0.347vw 0.278vw 0.625vw -0.069vw rgba(30, 200, 50, 0.95),
+            0 0.347vw 0.625vw -0.069vw rgba(30, 200, 50, 0.9),
+            0.278vw 0 0.625vw -0.139vw rgba(40, 190, 90, 0.8);
+    }
+
+    /* courses: Figma 9799:3990 — four equal 598x136 cards, 24 / 45 gaps, tile flush to the card bottom */
+    .courses-flex { justify-content: space-between; column-gap: 0; row-gap: 3.125vw; }
+    .courses .courses-element { width: 41.528vw !important; height: 9.444vw !important; padding: 0 !important; align-items: center !important; }
+    .courses .courses-element > img.courses-element-top { align-self: flex-end !important; margin: 0 !important; }
+    .courses .courses-element > div { align-self: center !important; }
+
+    /* why cards: Figma 9799:3911 fills (cards are flipped vertically there, so the angles are mirrored); the coloured 1px ring is sampled from the render */
+    .choise__product .choise__product-column-item { background-image: linear-gradient(transparent, transparent), linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), linear-gradient(235.57deg, #007bff 5.2%, #000 73.518%, #00ff1e 97.123%), conic-gradient(from 0deg, #94f377 0deg, #28b4dc 45deg, #314d64 90deg, #3ca0c8 135deg, #69846a 180deg, #92e679 225deg, #32be78 270deg, #14c3f0 315deg, #94f377 360deg) !important; }
+    .choise__product .choise__product-column-item:nth-child(2) { background-image: linear-gradient(transparent, transparent), linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), linear-gradient(235.57deg, #007bff 5.2%, #000 54.84%, #00ff1e 97.123%), conic-gradient(from 0deg, #94f377 0deg, #28b4dc 45deg, #314d64 90deg, #3ca0c8 135deg, #69846a 180deg, #92e679 225deg, #32be78 270deg, #14c3f0 315deg, #94f377 360deg) !important; }
+    .choise__product .choise__product-column-item:nth-child(3) { background-image: linear-gradient(transparent, transparent), linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), linear-gradient(235.96deg, #007bff 5.2%, #000 73.518%, #00ff1e 97.123%), conic-gradient(from 0deg, #94f377 0deg, #28b4dc 45deg, #314d64 90deg, #3ca0c8 135deg, #69846a 180deg, #92e679 225deg, #32be78 270deg, #14c3f0 315deg, #94f377 360deg) !important; }
+    .choise__product .choise__product-column-item:first-child { filter: drop-shadow(0 0.278vw 2.066vw #043550); }
+    .choise__product .column-item-title img { border-radius: 50%; background: linear-gradient(323.55deg, rgba(0,162,255,0.64) 9.04%, rgba(0,52,81,0.64) 26.29%, rgba(0,0,0,0.64) 50.06%, rgba(0,83,39,0.64) 70.22%, rgba(0,255,118,0.64) 102.72%); }
+
+    /* students: Figma title cap at +124, cards at +222, arrows end at +695 of a 756 block */
+    body .first-slider { padding-top: 7.431vw; padding-bottom: 4.167vw; }
+
+    /* slider arrows: Figma 52.7px circles with a 3.8px gap, flush right */
+    .first-slider-prev, .first-slider-next { width: 3.66vw !important; height: 3.66vw !important; }
+    .first-slider-prev { margin-right: 0.264vw !important; }
     .courses-element .ny-card-snow img { left: 17.36%; top: -261.71%; width: 95.25%; }
     .about-formula-element .ny-card-snow img { left: -86.03%; top: -394.57%; width: 220.99%; }
     .about-formula-element:nth-of-type(2) .ny-card-snow img { left: -24%; top: -461.46%; width: 142.13%; }
@@ -267,7 +344,9 @@
     .bf-gift__card:hover { transform: none; }
     .bf-gift__card .ny-gift__art { inset: -1px; z-index: 0; }
     .ny-gift__bg-m, .ny-gift__phone-m { display: none !important; }
-    .bf-gift__card .ny-gift__art img.ny-gift__frame-d { left: -5.441vw; top: -2.373vw; width: 66.359vw; height: 22.108vw; }
+    /* Figma clips the frame art to a 935x277 box with uneven radii */
+    .ny-gift__clip { left: -4.792vw; top: -1.042vw; width: 64.931vw; height: 19.236vw; border-radius: 4.028vw 4.861vw 3.056vw 2.778vw; }
+    .bf-gift__card .ny-gift__art img.ny-gift__frame-d { left: -0.649vw; top: -1.331vw; width: 66.359vw; height: 22.108vw; }
     .ny-gift__shade { left: 12.674vw; top: 0.972vw; width: 30.139vw; height: 14.306vw; filter: blur(6.944vw); }
     .bf-gift__card img.ny-gift__icon { top: 1.597vw; width: 21.944vw; z-index: 1; }
     .ny-gift__text { left: calc(50% + 0.035vw); top: 4.514vw; width: 31.597vw; transform: translateX(-50%); gap: 0.556vw; z-index: 1; align-items: center; text-align: center; }
@@ -335,8 +414,42 @@
     /* full-bleed backgrounds: several blocks are centred at 1220px (wrapper clips the overflow) */
     .ny-bg { left: 50%; right: auto; width: 1440px; margin-left: -720px; }
     .header__bottom > a.bf-deal { zoom: 1.2299; }
+    /* hero, measured against the Figma render: checklist pitch 54, deal card 534x204 with a 32px title
+       and a 430x77 button (values inside the zoomed card are divided by the zoom) */
+    .header-desc__list { padding-top: 36px; row-gap: 23.7px; }
+    .header__bottom > a.bf-deal { padding-top: 26.19px; padding-bottom: 30.1px; }
+    .header__bottom > a.bf-deal .bf-deal__title { font-size: 26.02px; line-height: 32.8px; }
+    .header__bottom > a.bf-deal .bf-deal__btn { width: 349.6px; height: 62.61px; padding-right: 13.87px; }
+    .header__bottom > .bf-trusted { zoom: 1.15; width: 464.34px; margin-top: 5.66px; }
+    .blueBlock-desc .blueBlock-text { font-weight: 700; color: #fff; }
     .about .mainTitle, .howWillGo .mainTitle { color: #fff; }
     .howWillGo .mainTitle { text-align: center; }
+    .header__bottom > a.bf-deal::before {
+        box-shadow:
+            -5px 4px 9px -0.99px rgba(30, 200, 50, 0.95),
+            0 5px 9px -0.99px rgba(30, 200, 50, 0.9),
+            4px 0 9px -2px rgba(40, 190, 90, 0.8);
+    }
+
+    /* courses: Figma 9799:3990 — four equal 598x136 cards, 24 / 45 gaps, tile flush to the card bottom */
+    .courses-flex { justify-content: space-between; column-gap: 0; row-gap: 45px; }
+    .courses .courses-element { width: 598px !important; height: 135.99px !important; padding: 0 !important; align-items: center !important; }
+    .courses .courses-element > img.courses-element-top { align-self: flex-end !important; margin: 0 !important; }
+    .courses .courses-element > div { align-self: center !important; }
+
+    /* why cards: Figma 9799:3911 fills (cards are flipped vertically there, so the angles are mirrored); the coloured 1px ring is sampled from the render */
+    .choise__product .choise__product-column-item { background-image: linear-gradient(transparent, transparent), linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), linear-gradient(235.57deg, #007bff 5.2%, #000 73.518%, #00ff1e 97.123%), conic-gradient(from 0deg, #94f377 0deg, #28b4dc 45deg, #314d64 90deg, #3ca0c8 135deg, #69846a 180deg, #92e679 225deg, #32be78 270deg, #14c3f0 315deg, #94f377 360deg) !important; }
+    .choise__product .choise__product-column-item:nth-child(2) { background-image: linear-gradient(transparent, transparent), linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), linear-gradient(235.57deg, #007bff 5.2%, #000 54.84%, #00ff1e 97.123%), conic-gradient(from 0deg, #94f377 0deg, #28b4dc 45deg, #314d64 90deg, #3ca0c8 135deg, #69846a 180deg, #92e679 225deg, #32be78 270deg, #14c3f0 315deg, #94f377 360deg) !important; }
+    .choise__product .choise__product-column-item:nth-child(3) { background-image: linear-gradient(transparent, transparent), linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), linear-gradient(235.96deg, #007bff 5.2%, #000 73.518%, #00ff1e 97.123%), conic-gradient(from 0deg, #94f377 0deg, #28b4dc 45deg, #314d64 90deg, #3ca0c8 135deg, #69846a 180deg, #92e679 225deg, #32be78 270deg, #14c3f0 315deg, #94f377 360deg) !important; }
+    .choise__product .choise__product-column-item:first-child { filter: drop-shadow(0 4px 29.75px #043550); }
+    .choise__product .column-item-title img { border-radius: 50%; background: linear-gradient(323.55deg, rgba(0,162,255,0.64) 9.04%, rgba(0,52,81,0.64) 26.29%, rgba(0,0,0,0.64) 50.06%, rgba(0,83,39,0.64) 70.22%, rgba(0,255,118,0.64) 102.72%); }
+
+    /* students: Figma title cap at +124, cards at +222, arrows end at +695 of a 756 block */
+    body .first-slider { padding-top: 107.01px; padding-bottom: 60px; }
+
+    /* slider arrows: Figma 52.7px circles with a 3.8px gap, flush right */
+    .first-slider-prev, .first-slider-next { width: 52.7px !important; height: 52.7px !important; }
+    .first-slider-prev { margin-right: 3.8px !important; }
     .courses-element .ny-card-snow img { left: 17.36%; top: -261.71%; width: 95.25%; }
     .about-formula-element .ny-card-snow img { left: -86.03%; top: -394.57%; width: 220.99%; }
     .about-formula-element:nth-of-type(2) .ny-card-snow img { left: -24%; top: -461.46%; width: 142.13%; }
@@ -380,7 +493,9 @@
     .bf-gift__card:hover { transform: none; }
     .bf-gift__card .ny-gift__art { inset: -1px; z-index: 0; }
     .ny-gift__bg-m, .ny-gift__phone-m { display: none !important; }
-    .bf-gift__card .ny-gift__art img.ny-gift__frame-d { left: -78.35px; top: -34.17px; width: 955.57px; height: 318.36px; }
+    /* Figma clips the frame art to a 935x277 box with uneven radii */
+    .ny-gift__clip { left: -69px; top: -15px; width: 935.01px; height: 277px; border-radius: 58px 70px 44.01px 40px; }
+    .bf-gift__card .ny-gift__art img.ny-gift__frame-d { left: -9.35px; top: -19.17px; width: 955.57px; height: 318.36px; }
     .ny-gift__shade { left: 182.51px; top: 14px; width: 434px; height: 206.01px; filter: blur(99.99px); }
     .bf-gift__card img.ny-gift__icon { top: 23px; width: 315.99px; z-index: 1; }
     .ny-gift__text { left: calc(50% + 0.5px); top: 65px; width: 455px; transform: translateX(-50%); gap: 8.01px; z-index: 1; align-items: center; text-align: center; }
