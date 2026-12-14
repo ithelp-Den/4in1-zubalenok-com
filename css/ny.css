@@ -1,0 +1,442 @@
+/* New Year skin for index-ny.html (Figma: Zubalenok New Products, NEW_v2 428 / NEW4in1_desktop 1440).
+   Loaded after bf-update.css; only adds decor layers and restyles. Mobile = vw of 428, desktop = vw of 1440. */
+
+/* ---------- shared ---------- */
+.choise__product, .first-slider, .courses, .bf-gift, .about, .howWillGo, .asks, .contacts {
+    position: relative;
+    isolation: isolate;
+}
+.ny-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.ny-bg img, .ny-bg span { position: absolute; display: block; max-width: none; }
+.ny-flip { transform: rotate(180deg); }
+
+/* snowflake overlay inside cards */
+.ny-card-snow, .ny-deal-snow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+.ny-card-snow img, .ny-deal-snow img { position: absolute; max-width: none; }
+.ny-card-snow img { left: -80%; top: -40%; width: 260%; height: auto; opacity: .6; }
+.ny-deal-snow img { left: -14.71%; top: -201.67%; width: 129.21%; height: 367.51%; opacity: .77; }
+
+.courses-element { position: relative; isolation: isolate; }
+.choise__product .mainTitle, .first-slider .mainTitle, .courses .mainTitle { color: #fff; }
+
+/* gift card (real text instead of the baked image) */
+.bf-gift__card.ny-gift-card, .bf-gift__card { position: relative; isolation: isolate; }
+.bf-gift__card .ny-gift__art { position: absolute; z-index: -1; pointer-events: none; }
+.bf-gift__card .ny-gift__art img { position: absolute; display: block; max-width: none; }
+.ny-gift__shade { position: absolute; display: block; background: #010d18; border-radius: 50%; }
+.bf-gift__card img.ny-gift__icon { position: absolute; left: 50%; transform: translateX(-50%); height: auto; max-width: none; }
+.ny-gift__text {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    color: #fff;
+    font-family: 'Outfit', 'OutfitBF', sans-serif;
+}
+.ny-gift__title { white-space: nowrap; font-weight: 800; text-transform: uppercase; color: #97ff74; line-height: normal; }
+.ny-gift__title span { color: #fff; }
+.ny-gift__desc { font-weight: 400; }
+.ny-gift__desc b { font-weight: 700; color: #97ff74; }
+.bf-gift__card img.ny-gift__phone-m, .bf-gift__card img.ny-gift__phone-d { position: absolute; max-width: none; pointer-events: none; }
+
+/* price strip + Grinch */
+.ny-price { position: relative; z-index: 2; }
+.ny-price > .blue-g { position: relative; }
+.ny-price__grinch { position: absolute; z-index: 3; pointer-events: none; max-width: none; }
+
+/* about */
+.about { background: #000; }
+.ny-about-glow, .ny-about-fade, .ny-about-fade2 { inset: 0; }
+.ny-about-fade { background: linear-gradient(180.13deg, #000 0.93%, rgba(0,0,0,0) 12.6%, rgba(0,0,0,0) 55.35%, #000 78.17%); }
+.ny-about-fade2 { background: linear-gradient(184.36deg, rgba(0,0,0,0) 90.49%, #000 99.94%); }
+.ny-author { position: relative; overflow: hidden; }
+.ny-author__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ny-author__cards { position: relative; list-style: none; margin: 0; padding: 0; }
+.ny-author__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 8, 16, 0.6);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font-family: 'Outfit', 'OutfitBF', sans-serif;
+}
+.ny-author__t { align-self: stretch; font-weight: 600; text-transform: uppercase; color: #fff; line-height: normal; }
+.ny-author__t em { font-style: normal; color: #97ff74; }
+.ny-author__line { display: block; height: 1px; max-width: none; }
+.ny-author__d { align-self: stretch; color: rgba(255, 255, 255, 0.85); line-height: normal; }
+
+.about-formula-element { position: relative; isolation: isolate; }
+.ny-formula-grinch { position: absolute; z-index: 2; pointer-events: none; display: block; max-width: none; }
+.ny-formula-grinch--1 { transform: scaleX(-1); object-fit: cover; }
+.ny-formula-grinch--2 { overflow: hidden; }
+.ny-formula-grinch--2 img { position: absolute; left: -0.13%; width: 104.76%; max-width: none; }
+
+/* perfect for you: photos already carry their glow */
+.train-elements-item img.ny-perfect { mix-blend-mode: lighten; max-width: none; box-shadow: none !important; border-radius: 0 !important; }
+
+/* how trainings */
+.howWillGo { background: #000; }
+.howWillGo__content { position: relative; }
+.ny-how-grinch { position: absolute; z-index: 1; pointer-events: none; max-width: none; }
+.howWillGo__content-elements-item img { object-fit: cover; }
+.howWillGo__content-elements-item.itm-1 img { transform: scaleX(-1); }
+
+/* faq / contacts */
+.asks { background: #000; }
+.contacts { background: #000; }
+.ny-bg--contacts::before, .ny-bg--contacts::after { content: ''; position: absolute; }
+.ny-bg--contacts::before { opacity: .66; background-repeat: no-repeat; }
+
+/* ===================== MOBILE ===================== */
+@media (max-width: 799px) {
+    .header { background-image: url(../images/ny/hero-m.webp); }
+    .header-desc__list { display: none; }
+
+    /* why */
+    .ny-bg--why {
+        background:
+            linear-gradient(180deg, rgb(0, 16, 34) 0%, rgba(0,0,0,0) 21.952%, rgba(0,0,0,0) 97.607%, #000 103.94%),
+            #000 url(../images/ny/why-bg-m.webp) center / cover no-repeat;
+    }
+
+    /* students */
+    .ny-bg--students {
+        background: #000 url("data:image/svg+xml;utf8,<svg viewBox='0 0 428 765' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect width='100%' height='100%' fill='url(%23g)' opacity='0.2'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(21.4 34.142 -26.996 19.023 0 383)'><stop stop-color='rgba(0,123,255,0.87)' offset='0'/><stop stop-color='rgba(0,62,128,0.935)' offset='0.5'/><stop stop-color='rgba(0,15,32,0.98)' offset='0.875'/><stop stop-color='rgba(0,0,0,1)' offset='1'/></radialGradient></defs></svg>") 0 0 / 100% 100% no-repeat;
+    }
+    .ny-garland { left: -31.81%; top: -13.33%; width: 156.79%; height: 32.89%; }
+
+    /* courses */
+    .ny-bg--courses {
+        background:
+            linear-gradient(180deg, #000 0.66%, rgba(0,0,0,0) 3.25%, rgba(0,0,0,0) 96.35%, #000 100.75%),
+            #000 url(../images/ny/courses-bg-m.webp) center / cover no-repeat;
+    }
+
+    /* gift */
+    .bf-gift { background: #000; }
+    .ny-bg--gift .ny-snowdots { left: -80.34%; top: 0.08%; width: 255.77%; height: 117.35%; opacity: .59; }
+    .bf-gift__card { width: 88.785vw; height: 84.579vw; margin: 0; }
+    .bf-gift__card .ny-gift__art { left: -0.255vw; top: -2.928vw; width: 89.284vw; height: 87.629vw; }
+    .bf-gift__card .ny-gift__art img.ny-gift__bg-m { inset: 0; width: 100%; height: 100%; }
+    .ny-gift__frame-d, .ny-gift__phone-d { display: none !important; }
+    .ny-gift__shade { left: 0.255vw; top: 16.356vw; width: 81.308vw; height: 32.944vw; filter: blur(11.682vw); }
+    .bf-gift__card img.ny-gift__icon { top: 5.607vw; width: 73.832vw; }
+    .ny-gift__text { left: 5.607vw; top: 13.428vw; gap: 1.869vw; }
+    .ny-gift__title { font-size: 6.308vw; }
+    .ny-gift__desc { width: 46.262vw; font-size: 3.271vw; line-height: 4.439vw; }
+    .bf-gift__card img.ny-gift__phone-m { left: 33.645vw; top: 26.168vw; width: 51.565vw; height: 54.907vw; }
+
+    /* price strip */
+    .ny-price {
+        padding-top: 18.114vw;
+        background: #000 url("data:image/svg+xml;utf8,<svg viewBox='0 0 428 182' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect width='100%' height='100%' fill='url(%23g)' opacity='0.97'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(0 14 -21.4 0 108 182)'><stop stop-color='rgba(16,175,80,1)' offset='0'/><stop stop-color='rgba(8,87,40,0.5)' offset='0.5'/><stop stop-color='rgba(0,0,0,0)' offset='1'/></radialGradient></defs></svg>") 0 0 / 100% 100% no-repeat;
+    }
+    .ny-price__grinch { left: 15.421vw; top: -14.252vw; width: 32.71vw; height: 43.925vw; }
+
+    /* about */
+    .ny-bg--about { bottom: auto; height: 253.505vw; }
+    .ny-about-room { left: -14.86%; top: -9.69%; width: 129.84%; height: 91.78%; opacity: .6; }
+    .ny-about-glow {
+        background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 428 1085' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect width='100%' height='100%' fill='url(%23g)'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-4.65 52.4 -26.05 -2.3117 260.5 561)'><stop stop-color='rgba(151,255,116,1)' offset='0'/><stop stop-color='rgba(113,191,87,0.75)' offset='0.25'/><stop stop-color='rgba(76,128,58,0.5)' offset='0.5'/><stop stop-color='rgba(38,64,29,0.25)' offset='0.75'/><stop stop-color='rgba(0,0,0,0)' offset='1'/></radialGradient></defs></svg>") 0 0 / 100% 100% no-repeat;
+    }
+    .ny-about-person { left: 7.74%; top: 25.89%; width: 92.37%; height: 54.66%; }
+    .ny-about-snow { left: -54.51%; top: 43.34%; width: 184.56%; height: 91.01%; opacity: .6; transform: rotate(180deg); }
+
+    .about .about-info-img.ny-author {
+        display: block;
+        position: absolute;
+        left: 9.346vw;
+        top: 73.598vw;
+        width: 42.991vw;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+    }
+    .ny-author__photo { display: none; }
+    .ny-author__item { position: absolute; left: 0; width: 100%; gap: 2.804vw; padding: 2.804vw; border-radius: 2.804vw; }
+    .ny-author__item:nth-child(1) { top: 0; }
+    .ny-author__item:nth-child(2) { top: 36.138vw; }
+    .ny-author__item:nth-child(3) { top: 72.273vw; }
+    .ny-author__item:nth-child(4) { top: 107.944vw; }
+    .ny-author__t { font-size: 3.972vw; }
+    .ny-author__line { width: 37.734vw; }
+    .ny-author__d { font-size: 3.505vw; }
+
+    .courses .mainTitle { line-height: 11.449vw; }
+    .choise__product .mainTitle { line-height: 10.981vw; }
+    .choise__product { padding-bottom: 14.252vw !important; }
+    .about-formula-element .mainText { max-width: 60.5vw; }
+    .about-formula-element:nth-of-type(2) .mainText { max-width: 43.925vw; }
+    .howWillGo .mainTitle { padding-left: 33.879vw; text-align: left; line-height: 10.981vw; }
+    .howWillGo .mainTitle br { display: inline; }
+    .ny-formula-grinch--1 { left: 63.785vw; top: -7.133vw; width: 24.766vw; height: 44.159vw; border-radius: 5.14vw; }
+    .ny-formula-grinch--2 { left: 44.159vw; top: -0.474vw; width: 44.626vw; height: 37.15vw; }
+    .ny-formula-grinch--2 img { top: -37.97%; height: 167.79%; }
+
+    /* perfect for you */
+    .train-elements-item img.ny-perfect { width: 55.374vw !important; height: 55.374vw; margin: -10.748vw; }
+
+    /* how */
+    .ny-bg--how {
+        background:
+            linear-gradient(rgba(0,0,0,.49), rgba(0,0,0,.49)),
+            radial-gradient(50.967vw 103.124vw at 13.084vw 93.687vw, #1731e1 0%, #1125a9 25%, #0c1971 50%, #091254 62.5%, #060c38 75%, #03061c 87.5%, #01030e 93.75%, #000 100%);
+    }
+    .ny-bg--how .ny-snowdots { left: -111.04%; top: 0.01%; width: 322.26%; height: 100.05%; opacity: .45; }
+    .ny-orn { display: none !important; }
+    .ny-how-grinch { left: -8.645vw; top: -42.874vw; width: 46.729vw; height: 62.15vw; }
+    .howWillGo__content-elements-item.itm-1 img { padding: 0 !important; width: 19.86vw !important; height: 15.888vw; margin: 0.818vw -1.168vw !important; }
+    .howWillGo__content-elements-item.itm-2 img { padding: 0 !important; width: 27.804vw !important; height: 22.93vw; margin: -2.703vw -5.14vw !important; transform: rotate(-10.13deg); }
+    .howWillGo__content-elements-item.itm-3 img { padding: 0 !important; width: 22.056vw !important; height: 20.304vw; margin: -1.39vw -2.266vw !important; }
+    .howWillGo__content-elements-item.itm-4 img { padding: 0 !important; width: 17.056vw !important; height: 22.43vw; margin: -2.453vw 0.234vw !important; }
+
+    /* faq */
+    .ny-faq-snow--1 { left: -86.48%; top: -49.92%; width: 273%; height: 110.4%; opacity: .43; }
+    .ny-faq-snow--2 { left: -127.17%; top: 47.11%; width: 275.19%; height: 111.28%; opacity: .42; transform: rotate(180deg); }
+
+    /* contacts */
+    .ny-bg--contacts { background: #000; }
+    .ny-bg--contacts::before { left: -183.63%; top: -19.86%; width: 298.8%; height: 120.01%; background-image: url(../images/ny/contacts-bg.webp); background-size: 100% 100%; }
+    .ny-bg--contacts::after { inset: 0; background: linear-gradient(180.88deg, #000 0%, rgba(0,0,0,0) 26.97%, rgba(0,0,0,0) 76.73%, rgba(0,0,0,.1) 99.09%); }
+}
+
+/* ===================== DESKTOP ===================== */
+@media (min-width: 800px) {
+    .header { background-image: url(../images/ny/hero-d.webp); min-height: 69.028vw; }
+
+    /* full-bleed backgrounds: several blocks are centred at 84.722vw (wrapper clips the overflow) */
+    .ny-bg { left: 50%; right: auto; width: 100vw; margin-left: -50vw; }
+    .header__bottom > a.bf-deal { zoom: 1.2299; }
+    .about .mainTitle, .howWillGo .mainTitle { color: #fff; }
+    .howWillGo .mainTitle { text-align: center; }
+    .courses-element .ny-card-snow img { left: 17.36%; top: -261.71%; width: 95.25%; }
+    .about-formula-element .ny-card-snow img { left: -86.03%; top: -394.57%; width: 220.99%; }
+    .about-formula-element:nth-of-type(2) .ny-card-snow img { left: -24%; top: -461.46%; width: 142.13%; }
+
+    /* why */
+    .ny-bg--why {
+        background:
+            linear-gradient(179.48deg, #000 1.353%, rgba(0,0,0,0) 17.894%, rgba(0,0,0,0) 91.657%, #000 98.472%),
+            linear-gradient(rgba(0,0,0,.34), rgba(0,0,0,.34)),
+            #000 url(../images/ny/why-bg-d.webp) center / cover no-repeat;
+    }
+
+    /* students */
+    .ny-bg--students {
+        background: #000 url("data:image/svg+xml;utf8,<svg viewBox='0 0 1440 756' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect width='100%' height='100%' fill='url(%23g)' opacity='0.2'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(72 34.142 -90.825 19.023 0.0000052681 378.53)'><stop stop-color='rgba(0,123,255,0.87)' offset='0'/><stop stop-color='rgba(0,92,191,0.9025)' offset='0.25'/><stop stop-color='rgba(0,62,128,0.935)' offset='0.5'/><stop stop-color='rgba(0,46,96,0.95125)' offset='0.625'/><stop stop-color='rgba(0,31,64,0.9675)' offset='0.75'/><stop stop-color='rgba(0,15,32,0.98375)' offset='0.875'/><stop stop-color='rgba(0,8,16,0.99188)' offset='0.9375'/><stop stop-color='rgba(0,0,0,1)' offset='1'/></radialGradient></defs></svg>") 0 0 / 100% 100% no-repeat;
+    }
+    .ny-garland { left: 0.02%; top: -29.98%; width: 100%; height: 71.43%; }
+
+    /* courses */
+    .ny-bg--courses {
+        background:
+            linear-gradient(180.41deg, #000 0.71%, rgba(0,0,0,0) 13.466%, rgba(0,0,0,0) 92.307%, #000 101.44%),
+            #000 url(../images/ny/courses-bg-d.webp) center / cover no-repeat;
+    }
+
+    /* gift */
+    .bf-gift { padding: 3.125vw 0; background: #000; }
+    .ny-bg--gift {
+        background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1440 478' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect width='100%' height='100%' fill='url(%23g)' opacity='0.97'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(0.4 17.15 -31.173 1.8372 345 478)'><stop stop-color='rgba(16,175,80,1)' offset='0'/><stop stop-color='rgba(12,131,60,0.75)' offset='0.25'/><stop stop-color='rgba(8,87,40,0.5)' offset='0.5'/><stop stop-color='rgba(4,44,20,0.25)' offset='0.75'/><stop stop-color='rgba(0,0,0,0)' offset='1'/></radialGradient></defs></svg>") 0 0 / 100% 100% no-repeat;
+    }
+    .ny-bg--gift .ny-snowdots { left: -5.19%; top: -7.44%; width: 110.44%; height: 156.53%; opacity: .59; z-index: -1; }
+    .bf-gift__card {
+        width: 55.417vw;
+        height: 17.639vw;
+        margin: 0 0 2.222vw;
+        border: 1px solid #fff;
+        border-radius: 2.222vw;
+        filter: drop-shadow(0 0 0.594vw #97ff74);
+        background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 798 254' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect width='100%' height='100%' fill='url(%23g)'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-14.35 14.5 -12.679 -12.548 406 146)'><stop stop-color='rgba(4,67,126,1)' offset='0'/><stop stop-color='rgba(3,50,94,1)' offset='0.25'/><stop stop-color='rgba(2,33,63,1)' offset='0.5'/><stop stop-color='rgba(1,17,31,1)' offset='0.75'/><stop stop-color='rgba(0,8,16,1)' offset='0.875'/><stop stop-color='rgba(0,0,0,1)' offset='1'/></radialGradient></defs></svg>") 0 0 / 100% 100% no-repeat;
+    }
+    .bf-gift__card:hover { transform: none; }
+    .bf-gift__card .ny-gift__art { inset: -1px; z-index: 0; }
+    .ny-gift__bg-m, .ny-gift__phone-m { display: none !important; }
+    .bf-gift__card .ny-gift__art img.ny-gift__frame-d { left: -5.441vw; top: -2.373vw; width: 66.359vw; height: 22.108vw; }
+    .ny-gift__shade { left: 12.674vw; top: 0.972vw; width: 30.139vw; height: 14.306vw; filter: blur(6.944vw); }
+    .bf-gift__card img.ny-gift__icon { top: 1.597vw; width: 21.944vw; z-index: 1; }
+    .ny-gift__text { left: calc(50% + 0.035vw); top: 4.514vw; width: 31.597vw; transform: translateX(-50%); gap: 0.556vw; z-index: 1; align-items: center; text-align: center; }
+    .ny-gift__title { font-size: 2.222vw; }
+    .ny-gift__desc { width: 21.875vw; font-size: 1.111vw; line-height: 1.319vw; }
+    .bf-gift__card img.ny-gift__phone-d { left: 37.882vw; top: -2.577vw; width: 15.451vw; height: 19.549vw; z-index: 1; }
+    .bf-offer { margin-top: 0; }
+
+    /* price strip */
+    .ny-price__grinch { left: 17.639vw; top: -10.972vw; width: 11.111vw; height: 14.792vw; }
+
+    /* about */
+    .ny-about-room, .ny-about-glow, .ny-about-person, .ny-about-fade { display: none !important; }
+    .ny-about-snow { left: -16.31%; top: 7.64%; width: 128.66%; height: 203.86%; opacity: .6; transform: rotate(180deg); }
+    .ny-about-fade2 { background: linear-gradient(167.96deg, rgba(0,0,0,0) 85.469%, #000 90.048%); }
+    .about-info-img.ny-author {
+        border: 2px solid transparent;
+        border-radius: 1.667vw;
+        background: linear-gradient(#000, #000) padding-box,
+            radial-gradient(70% 55% at 0% 50%, #97ff74 0%, #0a8cf6 45%, #013d78 75%, #00264d 100%) border-box;
+    }
+    .ny-author__photo { border-radius: calc(1.667vw - 2px); }
+    .ny-author__cards { position: absolute; left: 2.743vw; top: 4.792vw; width: 14.861vw; display: flex; flex-direction: column; gap: 3.125vw; }
+    .ny-author__item { gap: 0.833vw; padding: 1.667vw; border-radius: 0.833vw; }
+    .ny-author__t { font-size: 1.181vw; }
+    .ny-author__line { width: 11.146vw; }
+    .ny-author__d { font-size: 1.042vw; }
+
+    .ny-formula-grinch--1 { left: 32.847vw; top: -4.375vw; width: 7.917vw; height: 14.028vw; border-radius: 1.806vw; }
+    .ny-formula-grinch--2 { right: 0.799vw; top: -2.292vw; width: 15vw; height: 11.875vw; }
+    .ny-formula-grinch--2 img { top: -40.19%; height: 177.6%; }
+
+    /* perfect for you */
+    .train-elements-item img.ny-perfect { width: 28.375vw !important; height: 28.375vw; margin: -5.507vw; }
+
+    /* how */
+    .ny-bg--how {
+        background:
+            linear-gradient(rgba(0,0,0,.49), rgba(0,0,0,.49)),
+            radial-gradient(50.967vw 30.934vw at 13.084vw 28.103vw, #1731e1 0%, #1125a9 25%, #0c1971 50%, #091254 62.5%, #060c38 75%, #03061c 87.5%, #01030e 93.75%, #000 100%);
+    }
+    .ny-bg--how .ny-snowdots { left: 0.03%; top: 0; width: 99.94%; height: 100%; opacity: .39; }
+    .ny-orn--1 { right: 11.319vw; top: -4.792vw; width: 15.972vw; height: 15.972vw; }
+    .ny-orn--2 { right: 6.319vw; top: -2.875vw; width: 9.583vw; height: 9.583vw; }
+    .ny-how-grinch { left: 0.417vw; top: -14.097vw; width: 18.889vw; height: 25.139vw; }
+    .howWillGo .itm-1 img { left: 28.611vw; top: -1.25vw; width: 13.125vw !important; height: 10.486vw; }
+    .howWillGo .itm-2 img { left: 28.16vw; top: -1.806vw; width: 14.028vw !important; height: 11.597vw; }
+    .howWillGo .itm-3 img { left: 28.611vw; top: -2.049vw; width: 13.125vw !important; height: 12.083vw; }
+    .howWillGo .itm-4 img { left: 30.903vw; top: -1.667vw; width: 8.542vw !important; height: 11.319vw; }
+
+    /* faq */
+    .ny-faq-snow--1 { left: -13.26%; top: -103.01%; width: 130.71%; height: 181.4%; opacity: .38; }
+    .ny-faq-snow--2 { left: -33.24%; top: 11.56%; width: 152.5%; height: 211.64%; opacity: .37; transform: rotate(180deg); }
+
+    /* contacts */
+    .ny-bg--contacts { background: #000; }
+    .ny-bg--contacts::before { inset: 0; background: url(../images/ny/why-bg-d.webp) center / cover no-repeat; }
+    .ny-bg--contacts::after { inset: 0; background: linear-gradient(181.02deg, #000 1.873%, rgba(0,0,0,0) 30.206%); }
+}
+
+/* ===================== WIDE (>=1441px, live layout switches to px at 1440) ===================== */
+@media (min-width: 1441px) {
+    .header { background-image: url(../images/ny/hero-d.webp); min-height: 994px; }
+
+    /* full-bleed backgrounds: several blocks are centred at 1220px (wrapper clips the overflow) */
+    .ny-bg { left: 50%; right: auto; width: 1440px; margin-left: -720px; }
+    .header__bottom > a.bf-deal { zoom: 1.2299; }
+    .about .mainTitle, .howWillGo .mainTitle { color: #fff; }
+    .howWillGo .mainTitle { text-align: center; }
+    .courses-element .ny-card-snow img { left: 17.36%; top: -261.71%; width: 95.25%; }
+    .about-formula-element .ny-card-snow img { left: -86.03%; top: -394.57%; width: 220.99%; }
+    .about-formula-element:nth-of-type(2) .ny-card-snow img { left: -24%; top: -461.46%; width: 142.13%; }
+
+    /* why */
+    .ny-bg--why {
+        background:
+            linear-gradient(179.48deg, #000 1.353%, rgba(0,0,0,0) 17.894%, rgba(0,0,0,0) 91.657%, #000 98.472%),
+            linear-gradient(rgba(0,0,0,.34), rgba(0,0,0,.34)),
+            #000 url(../images/ny/why-bg-d.webp) center / cover no-repeat;
+    }
+
+    /* students */
+    .ny-bg--students {
+        background: #000 url("data:image/svg+xml;utf8,<svg viewBox='0 0 1440 756' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect width='100%' height='100%' fill='url(%23g)' opacity='0.2'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(72 34.142 -90.825 19.023 0.0000052681 378.53)'><stop stop-color='rgba(0,123,255,0.87)' offset='0'/><stop stop-color='rgba(0,92,191,0.9025)' offset='0.25'/><stop stop-color='rgba(0,62,128,0.935)' offset='0.5'/><stop stop-color='rgba(0,46,96,0.95125)' offset='0.625'/><stop stop-color='rgba(0,31,64,0.9675)' offset='0.75'/><stop stop-color='rgba(0,15,32,0.98375)' offset='0.875'/><stop stop-color='rgba(0,8,16,0.99188)' offset='0.9375'/><stop stop-color='rgba(0,0,0,1)' offset='1'/></radialGradient></defs></svg>") 0 0 / 100% 100% no-repeat;
+    }
+    .ny-garland { left: 0.02%; top: -29.98%; width: 100%; height: 71.43%; }
+
+    /* courses */
+    .ny-bg--courses {
+        background:
+            linear-gradient(180.41deg, #000 0.71%, rgba(0,0,0,0) 13.466%, rgba(0,0,0,0) 92.307%, #000 101.44%),
+            #000 url(../images/ny/courses-bg-d.webp) center / cover no-repeat;
+    }
+
+    /* gift */
+    .bf-gift { padding: 45px 0; background: #000; }
+    .ny-bg--gift {
+        background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1440 478' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect width='100%' height='100%' fill='url(%23g)' opacity='0.97'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(0.4 17.15 -31.173 1.8372 345 478)'><stop stop-color='rgba(16,175,80,1)' offset='0'/><stop stop-color='rgba(12,131,60,0.75)' offset='0.25'/><stop stop-color='rgba(8,87,40,0.5)' offset='0.5'/><stop stop-color='rgba(4,44,20,0.25)' offset='0.75'/><stop stop-color='rgba(0,0,0,0)' offset='1'/></radialGradient></defs></svg>") 0 0 / 100% 100% no-repeat;
+    }
+    .ny-bg--gift .ny-snowdots { left: -5.19%; top: -7.44%; width: 110.44%; height: 156.53%; opacity: .59; z-index: -1; }
+    .bf-gift__card {
+        width: 798px;
+        height: 254px;
+        margin: 0 0 32px;
+        border: 1px solid #fff;
+        border-radius: 32px;
+        filter: drop-shadow(0 0 8.55px #97ff74);
+        background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 798 254' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect width='100%' height='100%' fill='url(%23g)'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-14.35 14.5 -12.679 -12.548 406 146)'><stop stop-color='rgba(4,67,126,1)' offset='0'/><stop stop-color='rgba(3,50,94,1)' offset='0.25'/><stop stop-color='rgba(2,33,63,1)' offset='0.5'/><stop stop-color='rgba(1,17,31,1)' offset='0.75'/><stop stop-color='rgba(0,8,16,1)' offset='0.875'/><stop stop-color='rgba(0,0,0,1)' offset='1'/></radialGradient></defs></svg>") 0 0 / 100% 100% no-repeat;
+    }
+    .bf-gift__card:hover { transform: none; }
+    .bf-gift__card .ny-gift__art { inset: -1px; z-index: 0; }
+    .ny-gift__bg-m, .ny-gift__phone-m { display: none !important; }
+    .bf-gift__card .ny-gift__art img.ny-gift__frame-d { left: -78.35px; top: -34.17px; width: 955.57px; height: 318.36px; }
+    .ny-gift__shade { left: 182.51px; top: 14px; width: 434px; height: 206.01px; filter: blur(99.99px); }
+    .bf-gift__card img.ny-gift__icon { top: 23px; width: 315.99px; z-index: 1; }
+    .ny-gift__text { left: calc(50% + 0.5px); top: 65px; width: 455px; transform: translateX(-50%); gap: 8.01px; z-index: 1; align-items: center; text-align: center; }
+    .ny-gift__title { font-size: 32px; }
+    .ny-gift__desc { width: 315px; font-size: 16px; line-height: 18.99px; }
+    .bf-gift__card img.ny-gift__phone-d { left: 545.5px; top: -37.11px; width: 222.49px; height: 281.51px; z-index: 1; }
+    .bf-offer { margin-top: 0; }
+
+    /* price strip */
+    .ny-price__grinch { left: 254px; top: -158px; width: 160px; height: 213px; }
+
+    /* about */
+    .ny-about-room, .ny-about-glow, .ny-about-person, .ny-about-fade { display: none !important; }
+    .ny-about-snow { left: -16.31%; top: 7.64%; width: 128.66%; height: 203.86%; opacity: .6; transform: rotate(180deg); }
+    .ny-about-fade2 { background: linear-gradient(167.96deg, rgba(0,0,0,0) 85.469%, #000 90.048%); }
+    .about-info-img.ny-author {
+        border: 2px solid transparent;
+        border-radius: 24px;
+        background: linear-gradient(#000, #000) padding-box,
+            radial-gradient(70% 55% at 0% 50%, #97ff74 0%, #0a8cf6 45%, #013d78 75%, #00264d 100%) border-box;
+    }
+    .ny-author__photo { border-radius: calc(24px - 2px); }
+    .ny-author__cards { position: absolute; left: 39.5px; top: 69px; width: 214px; display: flex; flex-direction: column; gap: 45px; }
+    .ny-author__item { gap: 12px; padding: 24px; border-radius: 12px; }
+    .ny-author__t { font-size: 17.01px; }
+    .ny-author__line { width: 160.5px; }
+    .ny-author__d { font-size: 15px; }
+
+    .ny-formula-grinch--1 { left: 473px; top: -63px; width: 114px; height: 202px; border-radius: 26.01px; }
+    .ny-formula-grinch--2 { right: 11.51px; top: -33px; width: 216px; height: 171px; }
+    .ny-formula-grinch--2 img { top: -40.19%; height: 177.6%; }
+
+    /* perfect for you */
+    .train-elements-item img.ny-perfect { width: 408.6px !important; height: 408.6px; margin: -79.3px; }
+
+    /* how */
+    .ny-bg--how {
+        background:
+            linear-gradient(rgba(0,0,0,.49), rgba(0,0,0,.49)),
+            radial-gradient(733.92px 445.45px at 188.41px 404.68px, #1731e1 0%, #1125a9 25%, #0c1971 50%, #091254 62.5%, #060c38 75%, #03061c 87.5%, #01030e 93.75%, #000 100%);
+    }
+    .ny-bg--how .ny-snowdots { left: 0.03%; top: 0; width: 99.94%; height: 100%; opacity: .39; }
+    .ny-orn--1 { right: 162.99px; top: -69px; width: 230px; height: 230px; }
+    .ny-orn--2 { right: 90.99px; top: -41.4px; width: 138px; height: 138px; }
+    .ny-how-grinch { left: 6px; top: -203px; width: 272px; height: 362px; }
+    .howWillGo .itm-1 img { left: 412px; top: -18px; width: 189px !important; height: 151px; }
+    .howWillGo .itm-2 img { left: 405.5px; top: -26.01px; width: 202px !important; height: 167px; }
+    .howWillGo .itm-3 img { left: 412px; top: -29.51px; width: 189px !important; height: 174px; }
+    .howWillGo .itm-4 img { left: 445px; top: -24px; width: 123px !important; height: 162.99px; }
+
+    /* faq */
+    .ny-faq-snow--1 { left: -13.26%; top: -103.01%; width: 130.71%; height: 181.4%; opacity: .38; }
+    .ny-faq-snow--2 { left: -33.24%; top: 11.56%; width: 152.5%; height: 211.64%; opacity: .37; transform: rotate(180deg); }
+
+    /* contacts */
+    .ny-bg--contacts { background: #000; }
+    .ny-bg--contacts::before { inset: 0; background: url(../images/ny/why-bg-d.webp) center / cover no-repeat; }
+    .ny-bg--contacts::after { inset: 0; background: linear-gradient(181.02deg, #000 1.873%, rgba(0,0,0,0) 30.206%); }
+}
