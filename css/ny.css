@@ -134,6 +134,12 @@
     .choise__product-column-item:nth-child(4) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 154' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='g' cx='0' cy='0' r='1' gradientUnits='objectBoundingBox' gradientTransform='matrix(0.5880 0.8850 -0.1320 1.5790 0.3710 0.0540)'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0.15'/%3E%3Cstop offset='0.519' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0.15'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='0.5' y='0.5' width='179' height='153' rx='23.5' fill='none' stroke='url(%23g)'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat border-box, linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)) padding-box, linear-gradient(225.58deg, #000 33.894%, #007bff 125.24%) padding-box !important; }
     .choise__product-column-item:nth-child(4)::before { top: 9.463vw; }
     .choise__product-column-item .mainText { line-height: 4.121vw; }
+    /* Figma NEW_v2 text boxes: titles 120/95/120/110px, descriptions 143/153/146/154px */
+    .choise__product-column-item:nth-child(1) .column-item-title { max-width: 32.243vw; }
+    .choise__product-column-item:nth-child(4) .column-item-title { max-width: 35.748vw; }
+    .choise__product-column-item:nth-child(1) .mainText { width: 35.748vw; }
+    .choise__product-column-item:nth-child(2) .mainText { width: 33.411vw; }
+    .choise__product-column-item:nth-child(4) .mainText { width: 35.981vw; }
 
     /* why */
     .ny-bg--why {
@@ -228,6 +234,12 @@
 
     /* perfect for you */
     .train-elements-item img.ny-perfect { width: 55.374vw !important; height: 55.374vw; margin: -10.748vw; }
+    /* Figma: 4-line description box is 76px tall -> 19px line pitch */
+    .train-elements-item .mainText { line-height: 4.439vw !important; margin-top: 0.701vw; }
+    .train-elements + .train-elements > .train-elements-item:first-child { margin-top: 2.22vw; }
+    /* Figma FAQ answer: 19px line pitch, 3px lower */
+    .asksContainer-item-bottom .mainText { line-height: 4.439vw !important; padding-top: 3.738vw; margin-bottom: -0.935vw; }
+    .asksContainer-item-top .q { font-size: 4.374vw !important; font-weight: 700; }
 
     /* how */
     .ny-bg--how {
@@ -272,7 +284,10 @@
     .header__bottom > a.bf-deal .bf-deal__title { font-size: 1.807vw; line-height: 2.278vw; }
     .header__bottom > a.bf-deal .bf-deal__btn { width: 24.278vw; height: 4.348vw; padding-right: 0.963vw; }
     .header__bottom > .bf-trusted { zoom: 1.15; width: 32.246vw; margin-top: 0.393vw; }
-    .blueBlock-desc .blueBlock-text { font-weight: 700; color: #fff; }
+    .blueBlock-desc .blueBlock-text { font-weight: 700; color: #fff; margin-top: -0.278vw; }
+    .about-felm > .mainText { font-size: 1.042vw !important; color: rgba(255,255,255,.85); }
+    .about-felm > .mainText > span { color: #fff; }
+    .asksContainer-item-top .q { font-size: 1.3vw !important; font-weight: 700; }
     .about .mainTitle, .howWillGo .mainTitle { color: #fff; }
     .howWillGo .mainTitle { text-align: center; }
     .header__bottom > a.bf-deal::before {
@@ -421,7 +436,10 @@
     .header__bottom > a.bf-deal .bf-deal__title { font-size: 26.02px; line-height: 32.8px; }
     .header__bottom > a.bf-deal .bf-deal__btn { width: 349.6px; height: 62.61px; padding-right: 13.87px; }
     .header__bottom > .bf-trusted { zoom: 1.15; width: 464.34px; margin-top: 5.66px; }
-    .blueBlock-desc .blueBlock-text { font-weight: 700; color: #fff; }
+    .blueBlock-desc .blueBlock-text { font-weight: 700; color: #fff; margin-top: -4px; }
+    .about-felm > .mainText { font-size: 15px !important; color: rgba(255,255,255,.85); }
+    .about-felm > .mainText > span { color: #fff; }
+    .asksContainer-item-top .q { font-size: 18.72px !important; font-weight: 700; }
     .about .mainTitle, .howWillGo .mainTitle { color: #fff; }
     .howWillGo .mainTitle { text-align: center; }
     .header__bottom > a.bf-deal::before {
@@ -555,3 +573,6 @@
     .ny-bg--contacts::before { inset: 0; background: url(../images/ny/why-bg-d.webp) center / cover no-repeat; }
     .ny-bg--contacts::after { inset: 0; background: linear-gradient(181.02deg, #000 1.873%, rgba(0,0,0,0) 30.206%); }
 }
+
+.ny-br-m { display: none; }
+@media (max-width: 799px) { .ny-br-m { display: inline; } }
